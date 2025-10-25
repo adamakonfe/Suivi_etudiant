@@ -1,0 +1,173 @@
+{% extends 'alumni/base.html' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h2>{{ titre }}</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <h4 class="mb-3">Informations personnelles</h4>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.nom.id_for_label }}" class="form-label">Nom</label>
+                            <input type="text" name="{{ form.nom.name }}" id="{{ form.nom.id_for_label }}" 
+                                   class="form-control {% if form.nom.errors %}is-invalid{% endif %}" 
+                                   value="{{ form.nom.value|default:'' }}">
+                            {% if form.nom.errors %}
+                                <div class="invalid-feedback">{{ form.nom.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.prenom.id_for_label }}" class="form-label">Prénom</label>
+                            <input type="text" name="{{ form.prenom.name }}" id="{{ form.prenom.id_for_label }}" 
+                                   class="form-control {% if form.prenom.errors %}is-invalid{% endif %}" 
+                                   value="{{ form.prenom.value|default:'' }}">
+                            {% if form.prenom.errors %}
+                                <div class="invalid-feedback">{{ form.prenom.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.sexe.id_for_label }}" class="form-label">Sexe</label>
+                            <select name="{{ form.sexe.name }}" id="{{ form.sexe.id_for_label }}" 
+                                    class="form-select {% if form.sexe.errors %}is-invalid{% endif %}">
+                                <option value="">Sélectionnez</option>
+                                {% for value, text in form.sexe.field.choices %}
+                                    <option value="{{ value }}" {% if form.sexe.value == value %}selected{% endif %}>
+                                        {{ text }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if form.sexe.errors %}
+                                <div class="invalid-feedback">{{ form.sexe.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.date_naissance.id_for_label }}" class="form-label">Date de naissance</label>
+                            <input type="date" name="{{ form.date_naissance.name }}" id="{{ form.date_naissance.id_for_label }}" 
+                                   class="form-control {% if form.date_naissance.errors %}is-invalid{% endif %}" 
+                                   value="{{ form.date_naissance.value|date:'Y-m-d'|default:'' }}">
+                            {% if form.date_naissance.errors %}
+                                <div class="invalid-feedback">{{ form.date_naissance.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+                            <input type="email" name="{{ form.email.name }}" id="{{ form.email.id_for_label }}" 
+                                   class="form-control {% if form.email.errors %}is-invalid{% endif %}" 
+                                   value="{{ form.email.value|default:'' }}">
+                            {% if form.email.errors %}
+                                <div class="invalid-feedback">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.telephone.id_for_label }}" class="form-label">Téléphone</label>
+                            <input type="tel" name="{{ form.telephone.name }}" id="{{ form.telephone.id_for_label }}" 
+                                   class="form-control {% if form.telephone.errors %}is-invalid{% endif %}" 
+                                   value="{{ form.telephone.value|default:'' }}">
+                            {% if form.telephone.errors %}
+                                <div class="invalid-feedback">{{ form.telephone.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.adresse.id_for_label }}" class="form-label">Adresse</label>
+                        <textarea name="{{ form.adresse.name }}" id="{{ form.adresse.id_for_label }}" 
+                                  class="form-control {% if form.adresse.errors %}is-invalid{% endif %}" 
+                                  rows="3">{{ form.adresse.value|default:'' }}</textarea>
+                        {% if form.adresse.errors %}
+                            <div class="invalid-feedback">{{ form.adresse.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <h4 class="mb-3 mt-4">Formation</h4>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.diplome.id_for_label }}" class="form-label">Diplôme</label>
+                            <select name="{{ form.diplome.name }}" id="{{ form.diplome.id_for_label }}" 
+                                    class="form-select {% if form.diplome.errors %}is-invalid{% endif %}">
+                                <option value="">Sélectionnez</option>
+                                {% for value, text in form.diplome.field.choices %}
+                                    <option value="{{ value }}" {% if form.diplome.value|stringformat:'i' == value|stringformat:'i' %}selected{% endif %}>
+                                        {{ text }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if form.diplome.errors %}
+                                <div class="invalid-feedback">{{ form.diplome.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.annee_obtention.id_for_label }}" class="form-label">Année d'obtention</label>
+                            <input type="number" name="{{ form.annee_obtention.name }}" id="{{ form.annee_obtention.id_for_label }}" 
+                                   class="form-control {% if form.annee_obtention.errors %}is-invalid{% endif %}" 
+                                   value="{{ form.annee_obtention.value|default:'' }}">
+                            {% if form.annee_obtention.errors %}
+                                <div class="invalid-feedback">{{ form.annee_obtention.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <h4 class="mb-3 mt-4">Situation actuelle</h4>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.statut_actuel.id_for_label }}" class="form-label">Statut actuel</label>
+                            <select name="{{ form.statut_actuel.name }}" id="{{ form.statut_actuel.id_for_label }}" 
+                                    class="form-select {% if form.statut_actuel.errors %}is-invalid{% endif %}">
+                                <option value="">Sélectionnez</option>
+                                {% for value, text in form.statut_actuel.field.choices %}
+                                    <option value="{{ value }}" {% if form.statut_actuel.value == value %}selected{% endif %}>
+                                        {{ text }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            {% if form.statut_actuel.errors %}
+                                <div class="invalid-feedback">{{ form.statut_actuel.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.entreprise_actuelle.id_for_label }}" class="form-label">Entreprise actuelle</label>
+                            <input type="text" name="{{ form.entreprise_actuelle.name }}" id="{{ form.entreprise_actuelle.id_for_label }}" 
+                                   class="form-control {% if form.entreprise_actuelle.errors %}is-invalid{% endif %}" 
+                                   value="{{ form.entreprise_actuelle.value|default:'' }}">
+                            {% if form.entreprise_actuelle.errors %}
+                                <div class="invalid-feedback">{{ form.entreprise_actuelle.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.poste_actuel.id_for_label }}" class="form-label">Poste actuel</label>
+                            <input type="text" name="{{ form.poste_actuel.name }}" id="{{ form.poste_actuel.id_for_label }}" 
+                                   class="form-control {% if form.poste_actuel.errors %}is-invalid{% endif %}" 
+                                   value="{{ form.poste_actuel.value|default:'' }}">
+                            {% if form.poste_actuel.errors %}
+                                <div class="invalid-feedback">{{ form.poste_actuel.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'liste_anciens' %}" class="btn btn-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

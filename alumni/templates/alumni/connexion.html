@@ -1,0 +1,31 @@
+{% extends 'alumni/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-sign-in-alt me-2"></i>Connexion</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                        </button>
+                    </div>
+                </form>
+                <hr>
+                <div class="text-center">
+                    <p>Vous êtes administrateur ? <a href="{% url 'admin:login' %}">Connexion administrateur</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
